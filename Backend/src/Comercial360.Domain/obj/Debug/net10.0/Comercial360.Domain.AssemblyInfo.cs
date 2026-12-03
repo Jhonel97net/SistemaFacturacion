@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Comercial360.Domain")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+8799c6b3563d4db93ef2a3cd23131ee92f867285")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+635bc0d05f185d346bcf3538731b9a24ea030965")]
 [assembly: System.Reflection.AssemblyProductAttribute("Comercial360.Domain")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Comercial360.Domain")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
