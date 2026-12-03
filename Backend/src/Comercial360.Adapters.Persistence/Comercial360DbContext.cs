@@ -12,6 +12,7 @@ public sealed class Comercial360DbContext(DbContextOptions<Comercial360DbContext
     public DbSet<StockMovement> StockMovements => Set<StockMovement>();
     public DbSet<ElectronicDocument> ElectronicDocuments => Set<ElectronicDocument>();
     public DbSet<OutboxMessage> OutboxMessages => Set<OutboxMessage>();
+    public DbSet<SecurityLog> SecurityLogs => Set<SecurityLog>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -93,6 +94,19 @@ public sealed class Comercial360DbContext(DbContextOptions<Comercial360DbContext
             entity.Property(x => x.EventType).HasMaxLength(100).IsRequired();
             entity.Property(x => x.Status).HasMaxLength(30).IsRequired();
             entity.HasOne<ElectronicDocument>().WithMany().HasForeignKey(x => x.ElectronicDocumentId).OnDelete(DeleteBehavior.Restrict);
+        });
+
+        modelBuilder.Entity<SecurityLog>(entity =>
+        {
+            entity.ToTable("SecurityLogs");
+            entity.HasKey(x => x.Id);
+            entity.Property(x => x.EventType).HasMaxLength(50).IsRequired();
+            entity.Property(x => x.Action).HasMaxLength(150).IsRequired();
+            entity.Property(x => x.UserIdentifier).HasMaxLength(100).IsRequired();
+            entity.Property(x => x.IpAddress).HasMaxLength(45).IsRequired();
+            entity.Property(x => x.Outcome).HasMaxLength(30).IsRequired();
+            entity.Property(x => x.Details).HasMaxLength(500);
+            entity.HasIndex(x => x.CreatedAtUtc);
         });
     }
 }

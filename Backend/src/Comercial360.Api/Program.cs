@@ -1,6 +1,7 @@
 using Comercial360.Adapters.ElectronicInvoicing;
 using Comercial360.Adapters.Persistence;
 using Comercial360.Application.Sales;
+using Comercial360.Application.SecurityLogs;
 
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllers();
@@ -18,6 +19,7 @@ builder.Services.AddProblemDetails();
 builder.Services.AddPersistence(builder.Configuration);
 builder.Services.AddElectronicInvoicingAdapter();
 builder.Services.AddScoped<ISalesService, SalesService>();
+builder.Services.AddScoped<ISecurityLogService, SecurityLogService>();
 
 var app = builder.Build();
 app.UseExceptionHandler();
