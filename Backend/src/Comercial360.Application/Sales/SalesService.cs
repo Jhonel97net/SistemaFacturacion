@@ -133,6 +133,31 @@ public sealed class SalesService(ISalesRepository salesRepository, IUnitOfWork u
         return sale is null ? null : ToResponse(sale);
     }
 
+    public async Task<IReadOnlyCollection<SaleReportItemResponse>> GetSalesReportAsync(
+        DateOnly fromDate,
+        DateOnly toDate,
+        CancellationToken cancellationToken)
+    {
+        if (toDate < fromDate)
+            throw new SaleValidationException("La fecha final no puede ser menor que la fecha inicial.");
+
+        var fromUtc = new DateTimeOffset(fromDate.ToDateTime(TimeOnly.MinValue), TimeSpan.Zero);
+        var toUtc = new DateTimeOffset(toDate.ToDateTime(TimeOnly.MaxValue), TimeSpan.Zero);
+
+        var sales = await salesRepository.GetByDateRangeAsync(fromUtc, toUtc, cancellationToken);
+        return sales.Select(s => new SaleReportItemResponse(
+            s.Id,
+            s.Customer?.Name ?? string.Empty,
+            s.Customer?.DocumentNumber ?? string.Empty,
+            s.DocumentType,
+            s.Status,
+            s.ElectronicDocument?.Status ?? "Pending",
+            s.Subtotal,
+            s.TaxTotal,
+            s.Total,
+            s.CreatedAtUtc)).ToArray();
+    }
+
     public async Task<ElectronicDocumentResponse?> GetElectronicDocumentAsync(
         Guid documentId,
         CancellationToken cancellationToken)

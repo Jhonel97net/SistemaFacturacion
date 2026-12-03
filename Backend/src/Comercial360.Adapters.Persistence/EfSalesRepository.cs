@@ -52,6 +52,17 @@ public sealed class EfSalesRepository(Comercial360DbContext db) : ISalesReposito
             .Include(x => x.ElectronicDocument)
             .SingleOrDefaultAsync(x => x.Id == saleId, cancellationToken);
 
+    public async Task<IReadOnlyCollection<Sale>> GetByDateRangeAsync(
+        DateTimeOffset fromUtc,
+        DateTimeOffset toUtc,
+        CancellationToken cancellationToken) =>
+        await db.Sales.AsNoTracking()
+            .Include(x => x.Customer)
+            .Include(x => x.ElectronicDocument)
+            .Where(x => x.CreatedAtUtc >= fromUtc && x.CreatedAtUtc <= toUtc)
+            .OrderByDescending(x => x.CreatedAtUtc)
+            .ToListAsync(cancellationToken);
+
     public Task<ElectronicDocument?> GetElectronicDocumentAsync(
         Guid documentId,
         CancellationToken cancellationToken) =>

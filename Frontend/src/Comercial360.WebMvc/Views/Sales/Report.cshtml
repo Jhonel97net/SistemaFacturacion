@@ -1,0 +1,75 @@
+@model Comercial360.WebMvc.ViewModels.SalesReportViewModel
+@{
+    ViewData["Title"] = "Reporte de Ventas por Fecha";
+}
+
+<h2>Reporte de Facturas y Ventas</h2>
+
+<form method="get" asp-action="Report" class="row g-3 mb-4">
+    <div class="col-md-4">
+        <label class="form-label">Desde</label>
+        <input type="date" name="from" value="@Model.FromDate.ToString("yyyy-MM-dd")" class="form-control" required />
+    </div>
+    <div class="col-md-4">
+        <label class="form-label">Hasta</label>
+        <input type="date" name="to" value="@Model.ToDate.ToString("yyyy-MM-dd")" class="form-control" required />
+    </div>
+    <div class="col-md-4 d-flex align-items-end">
+        <button type="submit" class="btn btn-primary w-100">Consultar Reporte</button>
+    </div>
+</form>
+
+@if (!string.IsNullOrEmpty(Model.ErrorMessage))
+{
+    <div class="alert alert-danger">@Model.ErrorMessage</div>
+}
+
+<table class="table table-striped table-bordered">
+    <thead>
+        <tr>
+            <th>Fecha (UTC)</th>
+            <th>Cliente</th>
+            <th>Documento</th>
+            <th>Comprobante</th>
+            <th>Estado</th>
+            <th>SUNAT/Doc</th>
+            <th class="text-end">Subtotal</th>
+            <th class="text-end">IGV</th>
+            <th class="text-end">Total</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (!Model.Sales.Any())
+        {
+            <tr>
+                <td colspan="10" class="text-center text-muted">No se encontraron ventas en el rango seleccionado.</td>
+            </tr>
+        }
+        else
+        {
+            @foreach (var item in Model.Sales)
+            {
+                <tr>
+                    <td>@item.CreatedAtUtc.ToString("yyyy-MM-dd HH:mm")</td>
+                    <td>@item.CustomerName</td>
+                    <td>@item.CustomerDocumentNumber</td>
+                    <td>@item.DocumentType</td>
+                    <td>@item.SaleStatus</td>
+                    <td>@item.ElectronicDocumentStatus</td>
+                    <td class="text-end">@item.Subtotal.ToString("N2")</td>
+                    <td class="text-end">@item.TaxTotal.ToString("N2")</td>
+                    <td class="text-end fw-bold">@item.Total.ToString("N2")</td>
+                    <td><a asp-action="Details" asp-route-id="@item.SaleId" class="btn btn-sm btn-outline-secondary">Ver</a></td>
+                </tr>
+            }
+        }
+    </tbody>
+    <tfoot>
+        <tr>
+            <th colspan="8" class="text-end">Total acumulado:</th>
+            <th class="text-end">@Model.GrandTotal.ToString("N2")</th>
+            <th></th>
+        </tr>
+    </tfoot>
+</table>
