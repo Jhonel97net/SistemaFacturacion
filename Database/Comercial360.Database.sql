@@ -131,6 +131,22 @@ BEGIN
 END;
 GO
 
+IF OBJECT_ID(N'dbo.SecurityLogs', N'U') IS NULL
+BEGIN
+    CREATE TABLE dbo.SecurityLogs
+    (
+        Id UNIQUEIDENTIFIER NOT NULL CONSTRAINT PK_SecurityLogs PRIMARY KEY,
+        EventType NVARCHAR(50) NOT NULL,
+        Action NVARCHAR(150) NOT NULL,
+        UserIdentifier NVARCHAR(100) NOT NULL,
+        IpAddress NVARCHAR(45) NOT NULL,
+        Outcome NVARCHAR(30) NOT NULL,
+        Details NVARCHAR(500) NULL,
+        CreatedAtUtc DATETIMEOFFSET NOT NULL
+    );
+END;
+GO
+
 IF NOT EXISTS (SELECT 1 FROM dbo.Customers WHERE DocumentType = N'DNI' AND DocumentNumber = N'00000000')
 BEGIN
     INSERT INTO dbo.Customers (Id, DocumentType, DocumentNumber, Name, IsActive)

@@ -14,6 +14,7 @@ public static class DependencyInjection
             ?? throw new InvalidOperationException("Falta ConnectionStrings:Comercial360.");
         services.AddDbContext<Comercial360DbContext>(options => options.UseSqlServer(connectionString));
         services.AddScoped<ISalesRepository, EfSalesRepository>();
+        services.AddScoped<ISecurityLogRepository, EfSecurityLogRepository>();
         services.AddScoped<IUnitOfWork, EfUnitOfWork>();
         return services;
     }

@@ -1,0 +1,108 @@
+@model Comercial360.WebMvc.ViewModels.SecurityLogsIndexViewModel
+@{
+    ViewData["Title"] = "Bitácora de Seguridad y Auditoría";
+}
+
+<h2>Bitácora de Seguridad y Auditoría</h2>
+
+@if (!string.IsNullOrEmpty(Model.SuccessMessage))
+{
+    <div class="alert alert-success">@Model.SuccessMessage</div>
+}
+@if (!string.IsNullOrEmpty(Model.ErrorMessage))
+{
+    <div class="alert alert-danger">@Model.ErrorMessage</div>
+}
+
+<div class="card mb-4">
+    <div class="card-header">Registrar Evento de Auditoría</div>
+    <div class="card-body">
+        <form method="post" asp-action="Register" class="row g-3">
+            @Html.AntiForgeryToken()
+            <div class="col-md-3">
+                <label class="form-label">Tipo de Evento</label>
+                <select asp-for="EventType" class="form-select">
+                    <option value="AUTH">AUTH (Autenticación)</option>
+                    <option value="ACCESS">ACCESS (Control de Acceso)</option>
+                    <option value="SALE_AUDIT">SALE_AUDIT (Auditoría de Venta)</option>
+                    <option value="CONFIG">CONFIG (Cambio de Configuración)</option>
+                </select>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Acción Realizada</label>
+                <input asp-for="Action" class="form-control" placeholder="Ej. Inicio de sesión exitoso" required />
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Usuario</label>
+                <input asp-for="UserIdentifier" class="form-control" required />
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">Resultado</label>
+                <select asp-for="Outcome" class="form-select">
+                    <option value="SUCCESS">SUCCESS</option>
+                    <option value="DENIED">DENIED</option>
+                    <option value="FAILURE">FAILURE</option>
+                </select>
+            </div>
+            <div class="col-md-9">
+                <label class="form-label">Detalle adicional (opcional)</label>
+                <input asp-for="Details" class="form-control" placeholder="Observaciones o contexto técnico" />
+            </div>
+            <div class="col-md-3 d-flex align-items-end">
+                <button type="submit" class="btn btn-primary w-100">Registrar Evento</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<form method="get" asp-action="Index" class="row g-2 mb-3">
+    <div class="col-md-4">
+        <select name="eventType" class="form-select">
+            <option value="">-- Todos los tipos de evento --</option>
+            <option value="AUTH" selected="@(Model.FilterEventType == "AUTH")">AUTH</option>
+            <option value="ACCESS" selected="@(Model.FilterEventType == "ACCESS")">ACCESS</option>
+            <option value="SALE_AUDIT" selected="@(Model.FilterEventType == "SALE_AUDIT")">SALE_AUDIT</option>
+            <option value="CONFIG" selected="@(Model.FilterEventType == "CONFIG")">CONFIG</option>
+        </select>
+    </div>
+    <div class="col-md-2">
+        <button type="submit" class="btn btn-outline-secondary w-100">Filtrar</button>
+    </div>
+</form>
+
+<table class="table table-striped table-bordered">
+    <thead>
+        <tr>
+            <th>Fecha (UTC)</th>
+            <th>Tipo</th>
+            <th>Acción</th>
+            <th>Usuario</th>
+            <th>IP</th>
+            <th>Resultado</th>
+            <th>Detalles</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (!Model.Logs.Any())
+        {
+            <tr>
+                <td colspan="7" class="text-center text-muted">No hay eventos de seguridad registrados.</td>
+            </tr>
+        }
+        else
+        {
+            @foreach (var item in Model.Logs)
+            {
+                <tr>
+                    <td>@item.CreatedAtUtc.ToString("yyyy-MM-dd HH:mm:ss")</td>
+                    <td><span class="badge bg-secondary">@item.EventType</span></td>
+                    <td>@item.Action</td>
+                    <td>@item.UserIdentifier</td>
+                    <td>@item.IpAddress</td>
+                    <td>@item.Outcome</td>
+                    <td>@(item.Details ?? "-")</td>
+                </tr>
+            }
+        }
+    </tbody>
+</table>

@@ -1,23 +1,23 @@
 {
   "format": 1,
   "restore": {
-    "E:\\CLASES UPN\\TALLER DOCUMENTO TECNICO DE ARQUITECURA\\ejercicio\\Backend\\src\\Comercial360.Adapters.ElectronicInvoicing\\Comercial360.Adapters.ElectronicInvoicing.csproj": {}
+    "D:\\CLASES universidad\\EVOLUCION Y CONFIDE. DE SOFWARE\\T2\\SistemaFacturacion\\Backend\\src\\Comercial360.Adapters.ElectronicInvoicing\\Comercial360.Adapters.ElectronicInvoicing.csproj": {}
   },
   "projects": {
-    "E:\\CLASES UPN\\TALLER DOCUMENTO TECNICO DE ARQUITECURA\\ejercicio\\Backend\\src\\Comercial360.Adapters.ElectronicInvoicing\\Comercial360.Adapters.ElectronicInvoicing.csproj": {
+    "D:\\CLASES universidad\\EVOLUCION Y CONFIDE. DE SOFWARE\\T2\\SistemaFacturacion\\Backend\\src\\Comercial360.Adapters.ElectronicInvoicing\\Comercial360.Adapters.ElectronicInvoicing.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "E:\\CLASES UPN\\TALLER DOCUMENTO TECNICO DE ARQUITECURA\\ejercicio\\Backend\\src\\Comercial360.Adapters.ElectronicInvoicing\\Comercial360.Adapters.ElectronicInvoicing.csproj",
+        "projectUniqueName": "D:\\CLASES universidad\\EVOLUCION Y CONFIDE. DE SOFWARE\\T2\\SistemaFacturacion\\Backend\\src\\Comercial360.Adapters.ElectronicInvoicing\\Comercial360.Adapters.ElectronicInvoicing.csproj",
         "projectName": "Comercial360.Adapters.ElectronicInvoicing",
-        "projectPath": "E:\\CLASES UPN\\TALLER DOCUMENTO TECNICO DE ARQUITECURA\\ejercicio\\Backend\\src\\Comercial360.Adapters.ElectronicInvoicing\\Comercial360.Adapters.ElectronicInvoicing.csproj",
-        "packagesPath": "C:\\Users\\rasv1\\.nuget\\packages\\",
-        "outputPath": "E:\\CLASES UPN\\TALLER DOCUMENTO TECNICO DE ARQUITECURA\\ejercicio\\Backend\\src\\Comercial360.Adapters.ElectronicInvoicing\\obj\\",
+        "projectPath": "D:\\CLASES universidad\\EVOLUCION Y CONFIDE. DE SOFWARE\\T2\\SistemaFacturacion\\Backend\\src\\Comercial360.Adapters.ElectronicInvoicing\\Comercial360.Adapters.ElectronicInvoicing.csproj",
+        "packagesPath": "C:\\Users\\User\\.nuget\\packages\\",
+        "outputPath": "D:\\CLASES universidad\\EVOLUCION Y CONFIDE. DE SOFWARE\\T2\\SistemaFacturacion\\Backend\\src\\Comercial360.Adapters.ElectronicInvoicing\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
         ],
         "configFilePaths": [
-          "C:\\Users\\rasv1\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\User\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
@@ -26,6 +26,7 @@
         ],
         "sources": {
           "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "C:\\Program Files\\dotnet\\library-packs": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
@@ -33,8 +34,8 @@
             "framework": "net10.0",
             "targetAlias": "net10.0",
             "projectReferences": {
-              "E:\\CLASES UPN\\TALLER DOCUMENTO TECNICO DE ARQUITECURA\\ejercicio\\Backend\\src\\Comercial360.Application\\Comercial360.Application.csproj": {
-                "projectPath": "E:\\CLASES UPN\\TALLER DOCUMENTO TECNICO DE ARQUITECURA\\ejercicio\\Backend\\src\\Comercial360.Application\\Comercial360.Application.csproj"
+              "D:\\CLASES universidad\\EVOLUCION Y CONFIDE. DE SOFWARE\\T2\\SistemaFacturacion\\Backend\\src\\Comercial360.Application\\Comercial360.Application.csproj": {
+                "projectPath": "D:\\CLASES universidad\\EVOLUCION Y CONFIDE. DE SOFWARE\\T2\\SistemaFacturacion\\Backend\\src\\Comercial360.Application\\Comercial360.Application.csproj"
               }
             }
           }
@@ -49,7 +50,7 @@
           "auditLevel": "low",
           "auditMode": "all"
         },
-        "SdkAnalysisLevel": "11.0.100"
+        "SdkAnalysisLevel": "10.0.400"
       },
       "frameworks": {
         "net10.0": {
@@ -74,7 +75,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\11.0.100/PortableRuntimeIdentifierGraph.json",
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.404/PortableRuntimeIdentifierGraph.json",
           "packagesToPrune": {
             "Microsoft.AspNetCore": "(,10.0.32767]",
             "Microsoft.AspNetCore.Antiforgery": "(,10.0.32767]",
@@ -492,20 +493,20 @@
         }
       }
     },
-    "E:\\CLASES UPN\\TALLER DOCUMENTO TECNICO DE ARQUITECURA\\ejercicio\\Backend\\src\\Comercial360.Application\\Comercial360.Application.csproj": {
+    "D:\\CLASES universidad\\EVOLUCION Y CONFIDE. DE SOFWARE\\T2\\SistemaFacturacion\\Backend\\src\\Comercial360.Application\\Comercial360.Application.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "E:\\CLASES UPN\\TALLER DOCUMENTO TECNICO DE ARQUITECURA\\ejercicio\\Backend\\src\\Comercial360.Application\\Comercial360.Application.csproj",
+        "projectUniqueName": "D:\\CLASES universidad\\EVOLUCION Y CONFIDE. DE SOFWARE\\T2\\SistemaFacturacion\\Backend\\src\\Comercial360.Application\\Comercial360.Application.csproj",
         "projectName": "Comercial360.Application",
-        "projectPath": "E:\\CLASES UPN\\TALLER DOCUMENTO TECNICO DE ARQUITECURA\\ejercicio\\Backend\\src\\Comercial360.Application\\Comercial360.Application.csproj",
-        "packagesPath": "C:\\Users\\rasv1\\.nuget\\packages\\",
-        "outputPath": "E:\\CLASES UPN\\TALLER DOCUMENTO TECNICO DE ARQUITECURA\\ejercicio\\Backend\\src\\Comercial360.Application\\obj\\",
+        "projectPath": "D:\\CLASES universidad\\EVOLUCION Y CONFIDE. DE SOFWARE\\T2\\SistemaFacturacion\\Backend\\src\\Comercial360.Application\\Comercial360.Application.csproj",
+        "packagesPath": "C:\\Users\\User\\.nuget\\packages\\",
+        "outputPath": "D:\\CLASES universidad\\EVOLUCION Y CONFIDE. DE SOFWARE\\T2\\SistemaFacturacion\\Backend\\src\\Comercial360.Application\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
         ],
         "configFilePaths": [
-          "C:\\Users\\rasv1\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\User\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
@@ -514,6 +515,7 @@
         ],
         "sources": {
           "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "C:\\Program Files\\dotnet\\library-packs": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
@@ -521,8 +523,8 @@
             "framework": "net10.0",
             "targetAlias": "net10.0",
             "projectReferences": {
-              "E:\\CLASES UPN\\TALLER DOCUMENTO TECNICO DE ARQUITECURA\\ejercicio\\Backend\\src\\Comercial360.Domain\\Comercial360.Domain.csproj": {
-                "projectPath": "E:\\CLASES UPN\\TALLER DOCUMENTO TECNICO DE ARQUITECURA\\ejercicio\\Backend\\src\\Comercial360.Domain\\Comercial360.Domain.csproj"
+              "D:\\CLASES universidad\\EVOLUCION Y CONFIDE. DE SOFWARE\\T2\\SistemaFacturacion\\Backend\\src\\Comercial360.Domain\\Comercial360.Domain.csproj": {
+                "projectPath": "D:\\CLASES universidad\\EVOLUCION Y CONFIDE. DE SOFWARE\\T2\\SistemaFacturacion\\Backend\\src\\Comercial360.Domain\\Comercial360.Domain.csproj"
               }
             }
           }
@@ -537,7 +539,7 @@
           "auditLevel": "low",
           "auditMode": "all"
         },
-        "SdkAnalysisLevel": "11.0.100"
+        "SdkAnalysisLevel": "10.0.400"
       },
       "frameworks": {
         "net10.0": {
@@ -559,7 +561,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\11.0.100/PortableRuntimeIdentifierGraph.json",
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.404/PortableRuntimeIdentifierGraph.json",
           "packagesToPrune": {
             "Microsoft.CSharp": "(,4.7.32767]",
             "Microsoft.VisualBasic": "(,10.4.32767]",
@@ -837,20 +839,20 @@
         }
       }
     },
-    "E:\\CLASES UPN\\TALLER DOCUMENTO TECNICO DE ARQUITECURA\\ejercicio\\Backend\\src\\Comercial360.Domain\\Comercial360.Domain.csproj": {
+    "D:\\CLASES universidad\\EVOLUCION Y CONFIDE. DE SOFWARE\\T2\\SistemaFacturacion\\Backend\\src\\Comercial360.Domain\\Comercial360.Domain.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "E:\\CLASES UPN\\TALLER DOCUMENTO TECNICO DE ARQUITECURA\\ejercicio\\Backend\\src\\Comercial360.Domain\\Comercial360.Domain.csproj",
+        "projectUniqueName": "D:\\CLASES universidad\\EVOLUCION Y CONFIDE. DE SOFWARE\\T2\\SistemaFacturacion\\Backend\\src\\Comercial360.Domain\\Comercial360.Domain.csproj",
         "projectName": "Comercial360.Domain",
-        "projectPath": "E:\\CLASES UPN\\TALLER DOCUMENTO TECNICO DE ARQUITECURA\\ejercicio\\Backend\\src\\Comercial360.Domain\\Comercial360.Domain.csproj",
-        "packagesPath": "C:\\Users\\rasv1\\.nuget\\packages\\",
-        "outputPath": "E:\\CLASES UPN\\TALLER DOCUMENTO TECNICO DE ARQUITECURA\\ejercicio\\Backend\\src\\Comercial360.Domain\\obj\\",
+        "projectPath": "D:\\CLASES universidad\\EVOLUCION Y CONFIDE. DE SOFWARE\\T2\\SistemaFacturacion\\Backend\\src\\Comercial360.Domain\\Comercial360.Domain.csproj",
+        "packagesPath": "C:\\Users\\User\\.nuget\\packages\\",
+        "outputPath": "D:\\CLASES universidad\\EVOLUCION Y CONFIDE. DE SOFWARE\\T2\\SistemaFacturacion\\Backend\\src\\Comercial360.Domain\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
         ],
         "configFilePaths": [
-          "C:\\Users\\rasv1\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\User\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
@@ -859,6 +861,7 @@
         ],
         "sources": {
           "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "C:\\Program Files\\dotnet\\library-packs": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
@@ -878,7 +881,7 @@
           "auditLevel": "low",
           "auditMode": "all"
         },
-        "SdkAnalysisLevel": "11.0.100"
+        "SdkAnalysisLevel": "10.0.400"
       },
       "frameworks": {
         "net10.0": {
@@ -900,7 +903,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\11.0.100/PortableRuntimeIdentifierGraph.json",
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.404/PortableRuntimeIdentifierGraph.json",
           "packagesToPrune": {
             "Microsoft.CSharp": "(,4.7.32767]",
             "Microsoft.VisualBasic": "(,10.4.32767]",
