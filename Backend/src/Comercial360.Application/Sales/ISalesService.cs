@@ -9,6 +9,10 @@ public interface ISalesService
         string idempotencyKey,
         CancellationToken cancellationToken);
     Task<SaleResponse?> GetSaleAsync(Guid saleId, CancellationToken cancellationToken);
+    Task<IReadOnlyCollection<SaleReportItemResponse>> GetSalesReportAsync(
+        DateOnly fromDate,
+        DateOnly toDate,
+        CancellationToken cancellationToken);
     Task<ElectronicDocumentResponse?> GetElectronicDocumentAsync(
         Guid documentId,
         CancellationToken cancellationToken);

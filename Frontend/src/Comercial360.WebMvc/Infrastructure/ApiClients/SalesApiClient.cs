@@ -45,6 +45,12 @@ public sealed class SalesApiClient(HttpClient http) : ISalesApiClient
             ?? throw new InvalidOperationException("La API devolvió una venta vacía.");
     }
 
+    public async Task<IReadOnlyCollection<SaleReportItemResponse>> GetSalesReportAsync(
+        DateOnly from, DateOnly to, CancellationToken cancellationToken) =>
+        await GetRequiredAsync<IReadOnlyCollection<SaleReportItemResponse>>(
+            $"api/sales/report?from={from:yyyy-MM-dd}&to={to:yyyy-MM-dd}",
+            cancellationToken);
+
     public async Task<ElectronicDocumentResponse?> GetElectronicDocumentAsync(
         Guid documentId, CancellationToken cancellationToken)
     {
