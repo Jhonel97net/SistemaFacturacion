@@ -42,3 +42,14 @@ public sealed record ElectronicDocumentResponse(
     string Status,
     string? ExternalReference,
     DateTimeOffset CreatedAtUtc);
+public sealed record SaleReportItemResponse(
+    Guid SaleId,
+    string CustomerName,
+    string CustomerDocumentNumber,
+    string DocumentType,
+    string SaleStatus,
+    string ElectronicDocumentStatus,
+    decimal Subtotal,
+    decimal TaxTotal,
+    decimal Total,
+    DateTimeOffset CreatedAtUtc);

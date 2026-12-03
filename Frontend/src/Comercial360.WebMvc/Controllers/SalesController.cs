@@ -77,6 +77,35 @@ public sealed class SalesController(ISalesPageService salesPageService, ILogger<
         }
     }
 
+    [HttpGet]
+    public async Task<IActionResult> Report(DateOnly? from, DateOnly? to, CancellationToken cancellationToken)
+    {
+        var today = DateOnly.FromDateTime(DateTime.UtcNow);
+        var model = new SalesReportViewModel
+        {
+            FromDate = from ?? today.AddDays(-7),
+            ToDate = to ?? today
+        };
+
+        if (model.ToDate < model.FromDate)
+        {
+            model.ErrorMessage = "La fecha final no puede ser menor que la fecha inicial.";
+            return View(model);
+        }
+
+        try
+        {
+            model.Sales = await salesPageService.GetSalesReportAsync(model.FromDate, model.ToDate, cancellationToken);
+        }
+        catch (HttpRequestException exception)
+        {
+            logger.LogError(exception, "No se pudo obtener el reporte de ventas.");
+            model.ErrorMessage = "No se pudo conectar con el backend. Verifique que la API esté ejecutándose.";
+        }
+
+        return View(model);
+    }
+
     private async Task PopulateOptionsAsync(RegisterSaleViewModel model, CancellationToken cancellationToken)
     {
         try

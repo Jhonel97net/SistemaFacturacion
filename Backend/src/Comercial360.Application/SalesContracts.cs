@@ -31,6 +31,18 @@ public sealed record SaleResponse(
     string ElectronicDocumentStatus,
     IReadOnlyCollection<SaleLineResponse> Items);
 
+public sealed record SaleReportItemResponse(
+    Guid SaleId,
+    string CustomerName,
+    string CustomerDocumentNumber,
+    string DocumentType,
+    string SaleStatus,
+    string ElectronicDocumentStatus,
+    decimal Subtotal,
+    decimal TaxTotal,
+    decimal Total,
+    DateTimeOffset CreatedAtUtc);
+
 public sealed record CatalogCustomerResponse(Guid Id, string Name, string DocumentNumber);
 public sealed record CatalogProductResponse(
     Guid Id, string Code, string Description, decimal UnitNetPrice, decimal TaxRate, decimal Stock);
